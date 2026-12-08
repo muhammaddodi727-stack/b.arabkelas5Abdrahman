@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أَنَا وَعُمْرِي – Aku dan Umurku (Bahasa Arab Kelas 5 SD/MI)</title>
+
+  <!-- Font Arab Berharakat Jelas & Font Latin Ramah Anak -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Nunito:wght@400;600;700;800&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #15803d;
+      --primary-dark: #14532d;
+      --primary-light: #dcfce7;
+      --accent: #f59e0b;
+      --accent-light: #fef3c7;
+      --bg: #f0fdf4;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --border: #bbf7d0;
+      --shadow: 0 8px 24px rgba(21, 128, 61, 0.1);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(#bbf7d0 1.2px, transparent 1.2px);
+      background-size: 24px 24px;
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .arab {
+      font-family: 'Scheherazade New', 'Amiri', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 2;
+      font-weight: 700;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #ffffff;
+      padding: 14px 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1024px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      background: var(--accent);
+      color: #1e293b;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    nav.top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      background: #ffffff;
+      color: var(--primary-dark);
+    }
+
+    main {
+      max-width: 960px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 16px 40px;
+      flex: 1;
+    }
+
+    .page {
+      display: none;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-header {
+      border-bottom: 2px dashed var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .page-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .page-subtitle {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(21, 128, 61, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #1e293b;
+      box-shadow: 0 4px 10px rgba(245, 158, 11, 0.25);
+    }
+
+    .btn-accent:hover {
+      background: #d97706;
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border: 2px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-audio {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-audio:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Halaman 1 */
+    .hero {
+      text-align: center;
+      padding: 12px 0;
+    }
+
+    .hero-arab {
+      font-size: 3rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .hero-title {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .hero-desc {
+      max-width: 620px;
+      margin: 0 auto 20px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-illustration {
+      max-width: 340px;
+      margin: 0 auto 24px;
+      background: var(--primary-light);
+      border-radius: 24px;
+      padding: 16px;
+      border: 2px solid var(--border);
+    }
+
+    .name-input-box {
+      max-width: 420px;
+      margin: 0 auto 20px;
+      background: var(--accent-light);
+      border: 2px solid var(--accent);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .name-input-box label {
+      display: block;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #92400e;
+    }
+
+    .name-input-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 2px solid #fcd34d;
+      font-family: inherit;
+      font-size: 1rem;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* Halaman 2 */
+    .cp-box {
+      background: var(--primary-light);
+      border-left: 6px solid var(--primary);
+      padding: 16px 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .cp-box h3 {
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .tp-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .tp-list li {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-weight: 600;
+    }
+
+    .tp-num {
+      background: var(--primary);
+      color: #ffffff;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Halaman 3 */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .vocab-card {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .vocab-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(21, 128, 61, 0.12);
+    }
+
+    .vocab-icon {
+      font-size: 2.5rem;
+      margin-bottom: 6px;
+    }
+
+    .vocab-arab {
+      font-size: 2.3rem;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .vocab-indo {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    /* Halaman 4 */
+    .tarkib-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .tarkib-card {
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      background: #ffffff;
+    }
+
+    .tarkib-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .tarkib-patterns {
+      background: var(--primary-light);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .pattern-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px dashed #86efac;
+      padding-bottom: 8px;
+    }
+
+    .pattern-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .pattern-arab {
+      font-size: 1.9rem;
+      color: var(--primary-dark);
+    }
+
+    .pattern-indo {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .tarkib-explain {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .tarkib-example {
+      background: var(--accent-light);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+    }
+
+    /* Halaman 5 */
+    .exercise-section {
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 22px;
+      background: #f8fafc;
+    }
+
+    .exercise-section h3 {
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .feedback-box {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .feedback-box.ok {
+      display: block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary);
+    }
+
+    .feedback-box.err {
+      display: block;
+      background: var(--danger-light);
+      color: var(--danger);
+      border: 1px solid var(--danger);
+    }
+
+    .opt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .opt-btn {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .match-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .match-col {
+      display: grid;
+      gap: 8px;
+    }
+
+    .match-item {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .match-item.selected {
+      border-color: var(--accent);
+      background: var(--accent-light);
+    }
+
+    .match-item.matched {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      cursor: default;
+    }
+
+    .word-bank, .word-answer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 54px;
+      padding: 10px;
+      border-radius: 12px;
+      margin-top: 10px;
+      direction: rtl;
+    }
+
+    .word-bank {
+      background: #ffffff;
+      border: 2px dashed #94a3b8;
+    }
+
+    .word-answer {
+      background: var(--primary-light);
+      border: 2px solid var(--primary);
+    }
+
+    .word-chip {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .word-answer .word-chip {
+      background: var(--accent);
+      color: #1e293b;
+    }
+
+    .dialogue-fill-select {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 2px solid var(--primary);
+      font-family: 'Scheherazade New', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      background: #ffffff;
+    }
+
+    /* Halaman 6 */
+    .hiwar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      background: var(--primary-light);
+      padding: 12px;
+      border-radius: 12px;
+      align-items: center;
+    }
+
+    .chat-box {
+      display: grid;
+      gap: 14px;
+    }
+
+    .chat-bubble {
+      max-width: 82%;
+      padding: 14px 18px;
+      border-radius: 18px;
+      border: 2px solid var(--border);
+    }
+
+    .chat-left {
+      justify-self: start;
+      background: #ffffff;
+      border-bottom-left-radius: 4px;
+    }
+
+    .chat-right {
+      justify-self: end;
+      background: var(--primary-light);
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-speaker {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .chat-arab {
+      font-size: 1.8rem;
+      color: #0f172a;
+    }
+
+    .chat-indo {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-top: 4px;
+      font-style: italic;
+    }
+
+    .hidden-role .chat-arab {
+      filter: blur(6px);
+      user-select: none;
+      transition: filter 0.2s;
+    }
+
+    .hidden-role:hover .chat-arab {
+      filter: none;
+    }
+
+    /* Halaman 7 */
+    .quiz-card {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      background: #ffffff;
+    }
+
+    .quiz-q {
+      font-weight: 800;
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 8px;
+    }
+
+    .quiz-option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.15s;
+    }
+
+    .quiz-option-label:hover {
+      background: #f8fafc;
+      border-color: var(--primary);
+    }
+
+    .quiz-option-label.correct-ans {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .quiz-option-label.wrong-ans {
+      background: var(--danger-light);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* Halaman 8 */
+    .result-card {
+      text-align: center;
+      background: linear-gradient(180deg, var(--primary-light), #ffffff);
+      border: 3px solid var(--primary);
+      border-radius: 20px;
+      padding: 28px 20px;
+    }
+
+    .score-circle {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 16px auto;
+      box-shadow: 0 8px 20px rgba(21, 128, 61, 0.3);
+    }
+
+    .score-circle span {
+      font-size: 2.6rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 500px;
+      margin: 18px auto;
+    }
+
+    .stat-box {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.3rem;
+    }
+
+    .page-footer-nav {
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 2px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #1e293b;
+      color: #ffffff;
+      padding: 14px 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      z-index: 999;
+      max-width: 360px;
+      display: none;
+      font-weight: 700;
+    }
+
+    @media print {
+      header, .page-footer-nav, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+      }
+      .page {
+        border: none;
+        box-shadow: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-arab { font-size: 2.3rem; }
+      .hero-title { font-size: 1.5rem; }
+      .match-container { grid-template-columns: 1fr; }
+      .stat-grid { grid-template-columns: 1fr; }
+      .chat-bubble { max-width: 95%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-badge">Kelas 5 SD/MI</span>
+        <h1>أَنَا وَعُمْرِي – Aku dan Umurku</h1>
+      </div>
+      <nav class="top-nav" id="topNav">
+        <button class="nav-btn active" onclick="goToPage(1)">1. Beranda</button>
+        <button class="nav-btn" onclick="goToPage(2)">2. Tujuan</button>
+        <button class="nav-btn" onclick="goToPage(3)">3. Mufradat</button>
+        <button class="nav-btn" onclick="goToPage(4)">4. Tarkib</button>
+        <button class="nav-btn" onclick="goToPage(5)">5. Latihan</button>
+        <button class="nav-btn" onclick="goToPage(6)">6. Hiwar</button>
+        <button class="nav-btn" onclick="goToPage(7)">7. Evaluasi</button>
+        <button class="nav-btn" onclick="goToPage(8)">8. Hasil</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HALAMAN 1: PEMBUKA -->
+    <section class="page active" id="page-1">
+      <div class="hero">
+        <div class="hero-arab arab">أَنَا وَعُمْرِي</div>
+        <h2 class="hero-title">AKU DAN UMURKU</h2>
+        <p class="hero-desc">
+          Media pembelajaran interaktif Bahasa Arab Kelas 5 SD/MI materi <strong>العُمْرُ (Umur)</strong>. Mari belajar kosakata dan percakapan Bahasa Arab dengan cara yang menyenangkan!
+        </p>
+
+        <div class="hero-illustration">
+          <svg viewBox="0 0 320 180" width="100%" height="auto" aria-label="Ilustrasi Siswa dan Siswi Muslim">
+            <circle cx="50" cy="35" r="14" fill="#fde047" />
+            <path d="M120 150 L120 85 Q160 45 200 85 L200 150 Z" fill="#bbf7d0" />
+            <rect x="157" y="45" width="6" height="16" fill="#15803d" />
+            <circle cx="160" cy="43" r="5" fill="#f59e0b" />
+
+            <g transform="translate(55, 55)">
+              <rect x="18" y="65" width="44" height="55" rx="12" fill="#15803d" />
+              <circle cx="40" cy="42" r="22" fill="#fed7aa" />
+              <path d="M19 34 Q40 16 61 34 Z" fill="#ffffff" stroke="#14532d" stroke-width="2" />
+              <circle cx="33" cy="42" r="2.5" fill="#1e293b" />
+              <circle cx="47" cy="42" r="2.5" fill="#1e293b" />
+              <path d="M34 50 Q40 56 46 50" stroke="#1e293b" stroke-width="2.5" fill="none" stroke-linecap="round" />
+            </g>
+
+            <g transform="translate(185, 55)">
+              <path d="M14 45 Q14 14 40 14 Q66 14 66 45 L72 115 L8 115 Z" fill="#f59e0b" />
+              <circle cx="40" cy="44" r="20" fill="#fed7aa" />
+              <circle cx="33" cy="43" r="2.5" fill="#1e293b" />
+              <circle cx="47" cy="43" r="2.5" fill="#1e293b" />
+              <path d="M34 51 Q40 57 46 51" stroke="#1e293b" stroke-width="2.5" fill="none" stroke-linecap="round" />
+            </g>
+
+            <rect x="115" y="12" width="90" height="28" rx="14" fill="#ffffff" stroke="#15803d" stroke-width="2" />
+            <text x="160" y="31" text-anchor="middle" font-family="Amiri, serif" font-size="16" font-weight="bold" fill="#14532d">كَمْ عُمْرُكَ؟</text>
+          </svg>
+        </div>
+
+        <div class="name-input-box">
+          <label for="studentNameInput">Tulis Nama Lengkapmu Sebelum Belajar:</label>
+          <input type="text" id="studentNameInput" placeholder="Contoh: Ahmad Fauzan" />
+        </div>
+
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="startLearning()">🚀 Mulai Belajar</button>
+          <button class="btn btn-outline" onclick="openGoogleDocs()">📄 Buka Materi Pembelajaran</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 2: TUJUAN PEMBELAJARAN -->
+    <section class="page" id="page-2">
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">🎯 Capaian & Tujuan Pembelajaran</h2>
+          <p class="page-subtitle">Panduan belajar materi العُمْرُ (Umur) untuk Kelas 5 SD/MI</p>
+        </div>
+      </div>
+
+      <div class="cp-box">
+        <h3>Capaian Pembelajaran (CP)</h3>
+        <p><strong>"Peserta didik memahami 4 tarkib hiwar tentang materi umur."</strong></p>
+      </div>
+
+      <h3 style="margin-bottom: 12px; color: var(--primary-dark);">Tujuan Pembelajaran:</h3>
+      <ul class="tp-list">
+        <li><span class="tp-num">1</span> Peserta didik mampu memahami kosakata Bahasa Arab tentang umur.</li>
+        <li><span class="tp-num">2</span> Peserta didik mampu memahami empat tarkib atau pola ungkapan dalam hiwar tentang umur.</li>
+        <li><span class="tp-num">3</span> Peserta didik mampu memahami pertanyaan dan jawaban tentang umur dalam Bahasa Arab.</li>
+        <li><span class="tp-num">4</span> Peserta didik mampu menyusun dan mempraktikkan hiwar sederhana tentang umur.</li>
+        <li><span class="tp-num">5</span> Peserta didik mampu menjawab soal pemahaman hiwar dengan benar.</li>
+      </ul>
+
+      <div class="page-footer-nav">
+        <button class="btn btn-outline" onclick="goToPage(1)">⬅ Kembali</button>
+        <button class="btn btn-primary" onclick="goToPage(3)">Lanjut ke Mufradat ➡</button>
+      </div>
+    </section>
+
+    <!-- HALAMAN 3: MUFRADAT -->
+    <section class="page" id="page-3">
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">📚 Al-Mufradat (الْمُفْرَدَاتُ)</h2>
+          <p class="page-subtitle">Klik tombol suara untuk mendengarkan pelafalan kosakata Bahasa Arab</p>
+        </div>
+      </div>
+
+      <div class="vocab-grid" id="vocabGrid"></div>
+
+      <h3 style="margin: 26px 0 12px; color: var(--primary-dark);">🔢 Kosakata Angka Umur (Kelas 5 SD/MI)</h3>
+      <div class="vocab-grid" id="numberVocabGrid"></div>
+
+      <div class="page-footer-nav">
+        <button class="btn btn-outline" onclick="goToPage(2)">⬅ Tujuan</button>
+        <button class="btn btn-primary" onclick="goToPage(4)">Lanjut ke Tarkib Hiwar ➡</button>
+      </div>
+    </section>
+
+    <!-- HALAMAN 4: TARKIB HIWAR -->
+    <section class="page" id="page-4">
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">🧩 Empat Tarkib Hiwar (التَّرَاكِيْبُ)</h2>
+          <p class="page-subtitle">Pola kalimat tanya jawab tentang umur dalam Bahasa Arab</p>
+        </div>
+      </div>
+
+      <div class="tarkib-list">
+        <div class="tarkib-card">
+          <span class="tarkib-badge">Tarkib 1: Menanyakan Umur</span>
+          <div class="tarkib-patterns">
+            <div class="pattern-row">
+              <div>
+                <div class="pattern-arab arab">كَمْ عُمْرُكَ؟</div>
+                <div class="pattern-indo">Berapa umurmu? (untuk laki-laki)</div>
+              </div>
+              <button class="btn-audio" onclick="speakArabic('كَمْ عُمْرُكَ')">🔊 Dengarkan</button>
+            </div>
+            <div class="pattern-row">
+              <div>
+                <div class="pattern-arab arab">كَمْ عُمْرُكِ؟</div>
+                <div class="pattern-indo">Berapa umurmu? (untuk perempuan)</div>
+              </div>
+              <button class="btn-audio" onclick="speakArabic('كَمْ عُمْرُكِ')">🔊 Dengarkan</button>
+            </div>
+          </div>
+          <p class="tarkib-explain">
+            <strong>Penjelasan Pola:</strong> Gunakan kata tanya <strong>كَمْ</strong> (Berapa) diikuti <strong>عُمْرُكَ</strong> (fathah pada <em>ka</em>) untuk laki-laki, dan <strong>عُمْرُكِ</strong> (kasrah pada <em>ki</em>) untuk perempuan.
+          </p>
+          <div class="tarkib-example">
+            <strong>Contoh Percakapan:</strong><br />
+            أَحْمَدُ: <span class="arab" style="font-size:1.35rem;">كَمْ عُمْرُكِ يَا فَاطِمَةُ؟</span> (Berapa umurmu wahai Fatimah?)
+          </div>
+        </div>
+
+        <div class="tarkib-card">
+          <span class="tarkib-badge">Tarkib 2: Menyatakan Umur Diri Sendiri</span>
+          <div class="tarkib-patterns">
+            <div class="pattern-row">
+              <div>
+                <div class="pattern-arab arab">عُمْرِي عَشْرُ سَنَوَاتٍ.</div>
+                <div class="pattern-indo">Umur saya sepuluh tahun.</div>
+              </div>
+              <button class="btn-audio" onclick="speakArabic('عُمْرِي عَشْرُ سَنَوَاتٍ')">🔊 Dengarkan</button>
+            </div>
+          </div>
+          <p class="tarkib-explain">
+            <strong>Penjelasan Pola:</strong> Awali dengan <strong>عُمْرِي</strong> (Umur saya), lalu sebutkan bilangan umur seperti <strong>عَشْرُ سَنَوَاتٍ</strong> (10 tahun), <strong>إِحْدَى عَشْرَةَ سَنَةً</strong> (11 tahun), atau <strong>اِثْنَتَا عَشْرَةَ سَنَةً</strong> (12 tahun).
+          </p>
+          <div class="tarkib-example">
+            <strong>Contoh Percakapan:</strong><br />
+            فَاطِمَةُ: <span class="arab" style="font-size:1.35rem;">عُمْرِي إِحْدَى عَشْرَةَ سَنَةً.</span> (Umur saya sebelas tahun.)
+          </div>
+        </div>
+
+        <div class="tarkib-card">
+          <span class="tarkib-badge">Tarkib 3: Menanyakan Umur Orang Lain</span>
+          <div class="tarkib-patterns">
+            <div class="pattern-row">
+              <div>
+                <div class="pattern-arab arab">كَمْ عُمْرُ أَخِيْكَ؟</div>
+                <div class="pattern-indo">Berapa umur saudara laki-lakimu?</div>
+              </div>
+              <button class="btn-audio" onclick="speakArabic('كَمْ عُمْرُ أَخِيكَ')">🔊 Dengarkan</button>
+            </div>
+          </div>
+          <p class="tarkib-explain">
+            <strong>Penjelasan Pola:</strong> Gunakan <strong>كَمْ عُمْرُ</strong> diikuti anggota keluarga yang ditanyakan, misalnya <strong>أَخِيْكَ</strong> (saudara laki-lakimu).
+          </p>
+          <div class="tarkib-example">
+            <strong>Contoh Percakapan:</strong><br />
+            فَاطِمَةُ: <span class="arab" style="font-size:1.35rem;">كَمْ عُمْرُ أَخِيْكَ يَا أَحْمَدُ؟</span> (Berapa umur saudara laki-lakimu wahai Ahmad?)
+          </div>
+        </div>
+
+        <div class="tarkib-card">
+          <span class="tarkib-badge">Tarkib 4: Menyatakan Umur Orang Lain</span>
+          <div class="tarkib-patterns">
+            <div class="pattern-row">
+              <div>
+                <div class="pattern-arab arab">عُمْرُ أَخِيْ عَشْرُ سَنَوَاتٍ.</div>
+                <div class="pattern-indo">Umur saudara laki-laki saya sepuluh tahun.</div>
+              </div>
+              <button class="btn-audio" onclick="speakArabic('عُمْرُ أَخِي عَشْرُ سَنَوَاتٍ')">🔊 Dengarkan</button>
+            </div>
+          </div>
+          <p class="tarkib-explain">
+            <strong>Penjelasan Pola:</strong> Awali dengan <strong>عُمْرُ أَخِيْ</strong> (Umur saudara laki-laki saya) lalu sebutkan jumlah tahun umurnya.
+          </p>
+          <div class="tarkib-example">
+            <strong>Contoh Percakapan:</strong><br />
+            أَحْمَدُ: <span class="arab" style="font-size:1.35rem;">عُمْرُ أَخِيْ اِثْنَتَا عَشْرَةَ سَنَةً.</span> (Umur saudara laki-laki saya dua belas tahun.)
+          </div>
+        </div>
+      </div>
+
+      <div class="page-footer-nav">
+        <button class="btn btn-outline" onclick="goToPage(3)">⬅ Mufradat</button>
+        <button class="btn btn-primary" onclick="goToPage(5)">Lanjut ke Latihan Interaktif ➡</button>
+      </div>
+    </section>
+
+    <!-- HALAMAN 5: LATIHAN INTERAKTIF -->
+    <section class="page" id="page-5">
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">🎮 Latihan Interaktif</h2>
+          <p class="page-subtitle">Berlatih 4 permainan seru sebelum mengerjakan evaluasi akhir</p>
+        </div>
+      </div>
+
+      <div class="exercise-section">
+        <h3>1. Pilihan Ganda Cepat</h3>
+        <p>Kamu ingin bertanya umur kepada <strong>Fatimah (siswi perempuan)</strong>. Manakah kalimat tanya yang tepat?</p>
+        <div class="opt-grid">
+          <button class="opt-btn arab" style="font-size:1.6rem;" onclick="checkEx1(false)">كَمْ عُمْرُكَ؟</button>
+          <button class="opt-btn arab" style="font-size:1.6rem;" onclick="checkEx1(true)">كَمْ عُمْرُكِ؟</button>
+          <button class="opt-btn arab" style="font-size:1.6rem;" onclick="checkEx1(false)">عُمْرِي عَشْرُ سَنَوَاتٍ</button>
+        </div>
+        <div class="feedback-box" id="fb-ex1"></div>
+      </div>
+
+      <div class="exercise-section">
+        <h3>2. Mencocokkan Kata (Klik Bahasa Arab lalu klik Artinya)</h3>
+        <div class="match-container">
+          <div class="match-col" id="matchArabCol"></div>
+          <div class="match-col" id="matchIndoCol"></div>
+        </div>
+        <div class="feedback-box" id="fb-ex2"></div>
+      </div>
+
+      <div class="exercise-section">
+        <h3>3. Menyusun Kata Menjadi Kalimat Sempurna</h3>
+        <p>Susunlah kata-kata berikut agar berarti: <strong>"Umur saudara laki-laki saya sepuluh tahun."</strong></p>
+        <div class="word-answer" id="wordAnswerBox"></div>
+        <div class="word-bank" id="wordBankBox"></div>
+        <div style="margin-top: 12px; display: flex; gap: 8px;">
+          <button class="btn btn-primary" onclick="checkEx3()">Periksa Susunan</button>
+          <button class="btn btn-outline" onclick="resetEx3()">Ulangi</button>
+        </div>
+        <div class="feedback-box" id="fb-ex3"></div>
+      </div>
+
+      <div class="exercise-section">
+        <h3>4. Melengkapi Hiwar yang Kosong</h3>
+        <div style="background:#ffffff; padding:14px; border-radius:12px; border:1px solid #cbd5e1; line-height:2.2;">
+          <p><strong>فَاطِمَةُ :</strong> <span class="arab" style="font-size:1.5rem;">السَّلَامُ عَلَيْكُمْ، كَمْ عُمْرُكَ يَا أَحْمَدُ؟</span></p>
+          <p><strong>أَحْمَدُ :</strong> <span class="arab" style="font-size:1.5rem;">وَعَلَيْكُمُ السَّلَامُ،</span>
+            <select id="fill1" class="dialogue-fill-select">
+              <option value="">-- pilih --</option>
+              <option value="عُمْرِي">عُمْرِي</option>
+              <option value="كَمْ">كَمْ</option>
+              <option value="طَالِبَةٌ">طَالِبَةٌ</option>
+            </select>
+            <span class="arab" style="font-size:1.5rem;">إِحْدَى عَشْرَةَ سَنَةً.</span>
+          </p>
+          <p><strong>فَاطِمَةُ :</strong> <span class="arab" style="font-size:1.5rem;">وَ كَمْ عُمْرُ</span>
+            <select id="fill2" class="dialogue-fill-select">
+              <option value="">-- pilih --</option>
+              <option value="سَنَةٌ">سَنَةٌ</option>
+              <option value="أَخِيْكَ؟">أَخِيْكَ؟</option>
+              <option value="عُمْرِي">عُمْرِي</option>
+            </select>
+          </p>
+          <p><strong>أَحْمَدُ :</strong> <span class="arab" style="font-size:1.5rem;">عُمْرُ أَخِيْ عَشْرُ سَنَوَاتٍ.</span></p>
+        </div>
+        <button class="btn btn-primary" style="margin-top:12px;" onclick="checkEx4()">Periksa Hiwar</button>
+        <div class="feedback-box" id="fb-ex4"></div>
+      </div>
+
+      <div class="page-footer-nav">
+        <button class="btn btn-outline" onclick="goToPage(4)">⬅ Tarkib Hiwar</button>
+        <button class="btn btn-primary" onclick="goToPage(6)">Lanjut ke Praktik Hiwar ➡</button>
+      </div>
+    </section>
+
+    <!-- HALAMAN 6: PRAKTIK HIWAR -->
+    <section class="page" id="page-6">
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">🗣️ Praktik Hiwar (الْحِوَارُ)</h2>
+          <p class="page-subtitle">Percakapan antara Ahmad (أَحْمَدُ) dan Fatimah (فَاطِمَةُ)</p>
+        </div>
+      </div>
+
+      <div class="hiwar-controls">
+        <label for="roleSelect"><strong>Pilih Peranmu:</strong></label>
+        <select id="roleSelect" onchange="updateHiwarRole()" style="padding:8px 12px; border-radius:10px; border:2px solid var(--primary); font-weight:700;">
+          <option value="all">Lihat Semua Percakapan</option>
+          <option value="ahmad">Saya sebagai أَحْمَدُ (Penanya / Penjawab 1)</option>
+          <option value="fatimah">Saya sebagai فَاطِمَةُ (Penanya / Penjawab 2)</option>
+        </select>
+
+        <button class="btn btn-outline" id="toggleTransBtn" onclick="toggleTranslation()">👁️ Sembunyikan Terjemahan</button>
+        <button class="btn btn-accent" onclick="playAllHiwar()">🔊 Putar Semua Dialog</button>
+      </div>
+
+      <div class="chat-box" id="hiwarChatBox"></div>
+
+      <div class="page-footer-nav">
+        <button class="btn btn-outline" onclick="goToPage(5)">⬅ Latihan Interaktif</button>
+        <button class="btn btn-primary" onclick="goToPage(7)">Lanjut ke Evaluasi (10 Soal) ➡</button>
+      </div>
+    </section>
+
+    <!-- HALAMAN 7: EVALUASI -->
+    <section class="page" id="page-7">
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">📝 Evaluasi Pemahaman Hiwar</h2>
+          <p class="page-subtitle">Jawablah 10 soal berikut dengan teliti! Setiap soal bernilai 10 poin.</p>
+        </div>
+      </div>
+
+      <div id="quizContainer"></div>
+
+      <div style="text-align:center; margin-top:20px;">
+        <button class="btn btn-primary" style="font-size:1.1rem; padding:14px 28px;" onclick="submitQuiz()">✅ Selesai & Lihat Nilai Akhir</button>
+      </div>
+
+      <div class="page-footer-nav">
+        <button class="btn btn-outline" onclick="goToPage(6)">⬅ Praktik Hiwar</button>
+      </div>
+    </section>
+
+    <!-- HALAMAN 8: HASIL BELAJAR -->
+    <section class="page" id="page-8">
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">🏆 Hasil Belajar Peserta Didik</h2>
+          <p class="page-subtitle">Rekapitulasi nilai evaluasi materi العُمْرُ (Umur)</p>
+        </div>
+      </div>
+
+      <div class="result-card">
+        <p style="font-size:1.05rem; color:var(--muted);">Nama Peserta Didik:</p>
+        <h3 id="resStudentName" style="font-size:1.6rem; color:var(--primary-dark);">Peserta Didik Kelas 5</h3>
+
+        <div class="score-circle">
+          <small>NILAI</small>
+          <span id="resScore">0</span>
+        </div>
+
+        <div id="resStatusBadge" style="display:inline-block; padding:6px 18px; border-radius:999px; font-weight:800; font-size:1rem; margin-bottom:10px;">
+          Belum Mengerjakan Evaluasi
+        </div>
+
+        <p id="resMotivation" style="max-width:540px; margin:0 auto; font-weight:700; color:var(--text);">
+          Silakan kerjakan 10 soal pada halaman Evaluasi terlebih dahulu untuk melihat nilaimu.
+        </p>
+
+        <div class="stat-grid">
+          <div class="stat-box">
+            <span>Jawaban Benar</span>
+            <strong id="resCorrect" style="color:var(--primary);">0</strong>
+          </div>
+          <div class="stat-box">
+            <span>Jawaban Salah</span>
+            <strong id="resWrong" style="color:var(--danger);">0</strong>
+          </div>
+          <div class="stat-box">
+            <span>KKM / Ketuntasan</span>
+            <strong>75</strong>
+          </div>
+        </div>
+
+        <div class="hero-actions no-print" style="margin-top:20px;">
+          <button class="btn btn-primary" onclick="sendToGoogleSheets()">📤 Kirim Nilai ke Google Spreadsheet</button>
+          <button class="btn btn-outline" onclick="openGoogleSheets()">📊 Lihat Hasil Belajar</button>
+          <button class="btn btn-accent" onclick="retakeQuiz()">🔄 Ulangi Evaluasi</button>
+          <button class="btn btn-outline" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+        </div>
+      </div>
+
+      <div class="page-footer-nav no-print">
+        <button class="btn btn-outline" onclick="goToPage(7)">⬅ Kembali ke Evaluasi</button>
+        <button class="btn btn-primary" onclick="goToPage(1)">🏠 Kembali ke Beranda</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toastBox"></div>
+
+  <!-- KODE JAVASCRIPT TERGABUNG LANGSUNG DI DALAM FILE HTML -->
+  <script>
+    /* =========================================================================
+       KONFIGURASI GURU: Ganti link di bawah ini sesuai tautan Google Anda
+       ========================================================================= */
+    const GOOGLE_DOCS_URL = "MASUKKAN_LINK_GOOGLE_DOKUMEN";
+    const GOOGLE_SHEETS_URL = "MASUKKAN_LINK_GOOGLE_SPREADSHEET";
+    const GOOGLE_SCRIPT_URL = "MASUKKAN_URL_WEB_APP_GOOGLE_APPS_SCRIPT";
+    const KKM_SCORE = 75;
+
+    const mainVocab = [
+      { arab: "عُمْرٌ", indo: "Umur", icon: "🎂", speak: "عُمْرٌ" },
+      { arab: "كَمْ", indo: "Berapa", icon: "❓", speak: "كَمْ" },
+      { arab: "سَنَةٌ", indo: "Tahun", icon: "📅", speak: "سَنَةٌ" },
+      { arab: "عُمْرِي", indo: "Umur saya", icon: "🙋‍♂️", speak: "عُمْرِي" },
+      { arab: "طَالِبٌ", indo: "Siswa laki-laki", icon: "👦", speak: "طَالِبٌ" },
+      { arab: "طَالِبَةٌ", indo: "Siswi perempuan", icon: "👧", speak: "طَالِبَةٌ" }
+    ];
+
+    const ageNumbers = [
+      { arab: "عَشْرُ سَنَوَاتٍ", indo: "10 Tahun (Sepuluh tahun)", icon: "1️⃣0️⃣", speak: "عَشْرُ سَنَوَاتٍ" },
+      { arab: "إِحْدَى عَشْرَةَ سَنَةً", indo: "11 Tahun (Sebelas tahun)", icon: "1️⃣1️⃣", speak: "إِحْدَى عَشْرَةَ سَنَةً" },
+      { arab: "اِثْنَتَا عَشْرَةَ سَنَةً", indo: "12 Tahun (Dua belas tahun)", icon: "1️⃣2️⃣", speak: "اِثْنَتَا عَشْرَةَ سَنَةً" }
+    ];
+
+    const hiwarDialogues = [
+      { speaker: "ahmad", name: "أَحْمَدُ (Ahmad)", arab: "السَّلَامُ عَلَيْكُمْ يَا فَاطِمَةُ!", indo: "Assalamu'alaikum wahai Fatimah!" },
+      { speaker: "fatimah", name: "فَاطِمَةُ (Fatimah)", arab: "وَعَلَيْكُمُ السَّلَامُ يَا أَحْمَدُ!", indo: "Wa'alaikumussalam wahai Ahmad!" },
+      { speaker: "ahmad", name: "أَحْمَدُ (Ahmad)", arab: "أَنَا طَالِبٌ فِي الصَّفِّ الْخَامِسِ. كَمْ عُمْرُكِ يَا فَاطِمَةُ؟", indo: "Saya siswa kelas lima. Berapa umurmu wahai Fatimah?" },
+      { speaker: "fatimah", name: "فَاطِمَةُ (Fatimah)", arab: "أَنَا طَالِبَةٌ فِي الصَّفِّ الْخَامِسِ أَيْضًا. عُمْرِي عَشْرُ سَنَوَاتٍ. وَكَمْ عُمْرُكَ؟", indo: "Saya siswi kelas lima juga. Umur saya sepuluh tahun. Dan berapa umurmu?" },
+      { speaker: "ahmad", name: "أَحْمَدُ (Ahmad)", arab: "عُمْرِي إِحْدَى عَشْرَةَ سَنَةً.", indo: "Umur saya sebelas tahun." },
+      { speaker: "fatimah", name: "فَاطِمَةُ (Fatimah)", arab: "كَمْ عُمْرُ أَخِيْكَ؟", indo: "Berapa umur saudara laki-lakimu?" },
+      { speaker: "ahmad", name: "أَحْمَدُ (Ahmad)", arab: "عُمْرُ أَخِيْ اِثْنَتَا عَشْرَةَ سَنَةً.", indo: "Umur saudara laki-laki saya dua belas tahun." }
+    ];
+
+    const quizQuestions = [
+      { q: "1. Apa arti kosakata Bahasa Arab 'عُمْرٌ'?", options: ["Tahun", "Umur", "Berapa", "Siswa"], answer: 1, explanation: "عُمْرٌ artinya adalah Umur." },
+      { q: "2. Kata tanya yang digunakan untuk menanyakan jumlah atau umur dalam Bahasa Arab adalah ....", options: ["سَنَةٌ", "طَالِبٌ", "كَمْ", "عُمْرِي"], answer: 2, explanation: "كَمْ artinya 'Berapa'." },
+      { q: "3. Kalimat tanya yang tepat saat Ahmad bertanya umur kepada teman laki-lakinya adalah ....", options: ["كَمْ عُمْرُكِ؟", "كَمْ عُمْرُكَ؟", "عُمْرِي عَشْرُ سَنَوَاتٍ", "كَمْ عُمْرُ أَخِيْكَ؟"], answer: 1, explanation: "Untuk lawan bicara laki-laki digunakan akhiran كَ (كَمْ عُمْرُكَ؟)." },
+      { q: "4. Kalimat tanya yang tepat saat bertanya umur kepada siswi perempuan adalah ....", options: ["كَمْ عُمْرُكِ؟", "كَمْ عُمْرُكَ؟", "عُمْرُ أَخِيْ عَشْرُ سَنَوَاتٍ", "طَالِبٌ"], answer: 0, explanation: "Untuk lawan bicara perempuan digunakan akhiran كِ (كَمْ عُمْرُكِ؟)." },
+      { q: "5. Arti dari ungkapan 'عُمْرِي عَشْرُ سَنَوَاتٍ' adalah ....", options: ["Umur saya sebelas tahun", "Umur saudara saya sepuluh tahun", "Umur saya sepuluh tahun", "Berapa umurmu?"], answer: 2, explanation: "عُمْرِي = umur saya, عَشْرُ سَنَوَاتٍ = sepuluh tahun." },
+      { q: "6. Fatimah berumur 11 tahun. Dalam Bahasa Arab Fatimah mengucapkan ....", options: ["عُمْرِي عَشْرُ سَنَوَاتٍ", "عُمْرِي إِحْدَى عَشْرَةَ سَنَةً", "عُمْرِي اِثْنَتَا عَشْرَةَ سَنَةً", "كَمْ عُمْرُكِ؟"], answer: 1, explanation: "Sebelas tahun dalam Bahasa Arab adalah إِحْدَى عَشْرَةَ سَنَةً." },
+      { q: "7. Bagaimana cara menanyakan umur saudara laki-laki temanmu dalam Bahasa Arab?", options: ["كَمْ عُمْرُ أَخِيْكَ؟", "عُمْرُ أَخِيْ عَشْرُ سَنَوَاتٍ", "كَمْ عُمْرُكَ؟", "طَالِبَةٌ"], answer: 0, explanation: "Tarkib ke-3: كَمْ عُمْرُ أَخِيْكَ؟ (Berapa umur saudara laki-lakimu?)." },
+      { q: "8. Terjemahan yang tepat untuk kalimat 'عُمْرُ أَخِيْ اِثْنَتَا عَشْرَةَ سَنَةً' adalah ....", options: ["Umur saya dua belas tahun", "Umur saudara laki-laki saya sepuluh tahun", "Umur saudara laki-laki saya dua belas tahun", "Berapa umur saudara laki-lakimu?"], answer: 2, explanation: "عُمْرُ أَخِيْ = umur saudara laki-laki saya, اِثْنَتَا عَشْرَةَ سَنَةً = dua belas tahun." },
+      { q: "9. Perhatikan percakapan: 'كَمْ عُمْرُكِ يَا فَاطِمَةُ؟' — Jawaban Fatimah yang paling tepat adalah ....", options: ["كَمْ عُمْرُكَ؟", "عُمْرِي عَشْرُ سَنَوَاتٍ.", "عُمْرُ أَخِيْ عَشْرُ سَنَوَاتٍ.", "أَنَا طَالِبٌ."], answer: 1, explanation: "Pertanyaan 'Berapa umurmu?' dijawab dengan 'عُمْرِي ...' (Umur saya ...)." },
+      { q: "10. Kata 'طَالِبَةٌ' digunakan untuk menyebutkan ....", options: ["Siswa laki-laki", "Siswi perempuan", "Guru laki-laki", "Saudara laki-laki"], answer: 1, explanation: "طَالِبٌ untuk siswa laki-laki, sedangkan طَالِبَةٌ untuk siswi perempuan." }
+    ];
+
+    let showTranslation = true;
+    let lastEvaluationResult = null;
+    let selectedArab = null;
+    let matchedCount = 0;
+
+    const targetWords = ["عُمْرُ", "أَخِيْ", "عَشْرُ", "سَنَوَاتٍ"];
+    let shuffledWords = ["سَنَوَاتٍ", "أَخِيْ", "عَشْرُ", "عُمْرُ"];
+    let chosenWords = [];
+
+    function goToPage(pageNum) {
+      document.querySelectorAll(".page").forEach((sec, idx) => {
+        sec.classList.toggle("active", idx + 1 === pageNum);
+      });
+      document.querySelectorAll(".nav-btn").forEach((btn, idx) => {
+        btn.classList.toggle("active", idx + 1 === pageNum);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.style.display = "block";
+      setTimeout(() => { box.style.display = "none"; }, 4200);
+    }
+
+    function startLearning() {
+      const nameVal = document.getElementById("studentNameInput").value.trim();
+      if (nameVal) {
+        localStorage.setItem("arabic_grade5_name", nameVal);
+        document.getElementById("resStudentName").textContent = nameVal;
+      }
+      goToPage(2);
+    }
+
+    function speakArabic(text) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Browser kamu belum mendukung fitur suara otomatis.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "ar-SA";
+      utterance.rate = 0.85;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function playAllHiwar() {
+      if (!("speechSynthesis" in window)) {
+        showToast("Browser kamu belum mendukung fitur suara otomatis.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      hiwarDialogues.forEach((line) => {
+        const u = new SpeechSynthesisUtterance(line.arab);
+        u.lang = "ar-SA";
+        u.rate = 0.85;
+        window.speechSynthesis.speak(u);
+      });
+    }
+
+    function renderMufradat() {
+      document.getElementById("vocabGrid").innerHTML = mainVocab.map(item => `
+        <div class="vocab-card">
+          <div class="vocab-icon">${item.icon}</div>
+          <div class="vocab-arab arab">${item.arab}</div>
+          <div class="vocab-indo">${item.indo}</div>
+          <button class="btn-audio" onclick="speakArabic('${item.speak}')">🔊 Dengarkan</button>
+        </div>
+      `).join("");
+
+      document.getElementById("numberVocabGrid").innerHTML = ageNumbers.map(item => `
+        <div class="vocab-card">
+          <div class="vocab-icon">${item.icon}</div>
+          <div class="vocab-arab arab" style="font-size:1.9rem;">${item.arab}</div>
+          <div class="vocab-indo">${item.indo}</div>
+          <button class="btn-audio" onclick="speakArabic('${item.speak}')">🔊 Dengarkan</button>
+        </div>
+      `).join("");
+    }
+
+    function checkEx1(isCorrect) {
+      const fb = document.getElementById("fb-ex1");
+      if (isCorrect) {
+        fb.className = "feedback-box ok";
+        fb.textContent = "🎉 Hebat! كَمْ عُمْرُكِ؟ digunakan untuk bertanya kepada perempuan.";
+        speakArabic("أَحْسَنْتَ");
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = "❌ Kurang tepat. Untuk Fatimah (perempuan), gunakan كَمْ عُمْرُكِ؟";
+      }
+    }
+
+    function initMatchingGame() {
+      const pairs = [
+        { id: 1, arab: "عُمْرِي", indo: "Umur saya" },
+        { id: 2, arab: "كَمْ", indo: "Berapa" },
+        { id: 3, arab: "سَنَةٌ", indo: "Tahun" },
+        { id: 4, arab: "طَالِبٌ", indo: "Siswa laki-laki" }
+      ];
+      const shuffledIndo = [...pairs].sort(() => Math.random() - 0.5);
+
+      document.getElementById("matchArabCol").innerHTML = pairs.map(p => `
+        <div class="match-item arab" style="font-size:1.6rem;" onclick="selectArabMatch(this, ${p.id})">${p.arab}</div>
+      `).join("");
+
+      document.getElementById("matchIndoCol").innerHTML = shuffledIndo.map(p => `
+        <div class="match-item" onclick="selectIndoMatch(this, ${p.id})">${p.indo}</div>
+      `).join("");
+    }
+
+    function selectArabMatch(el, id) {
+      if (el.classList.contains("matched")) return;
+      document.querySelectorAll("#matchArabCol .match-item").forEach(i => i.classList.remove("selected"));
+      el.classList.add("selected");
+      selectedArab = { el, id };
+    }
+
+    function selectIndoMatch(el, id) {
+      if (!selectedArab || el.classList.contains("matched")) return;
+      const fb = document.getElementById("fb-ex2");
+      if (selectedArab.id === id) {
+        selectedArab.el.classList.remove("selected");
+        selectedArab.el.classList.add("matched");
+        el.classList.add("matched");
+        selectedArab = null;
+        matchedCount++;
+        fb.className = "feedback-box ok";
+        fb.textContent = matchedCount === 4
+          ? "🌟 Luar biasa! Semua kosakata berhasil dipasangkan dengan tepat!"
+          : "✅ Benar! Lanjutkan mencocokkan kata berikutnya.";
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = "❌ Pasangan belum cocok, coba klik arti yang lain!";
+      }
+    }
+
+    function renderEx3() {
+      document.getElementById("wordAnswerBox").innerHTML = chosenWords.map((w, idx) => `
+        <span class="word-chip arab" onclick="removeWord(${idx})">${w}</span>
+      `).join("");
+
+      document.getElementById("wordBankBox").innerHTML = shuffledWords.map((w, idx) => `
+        <span class="word-chip arab" onclick="pickWord(${idx})">${w}</span>
+      `).join("");
+    }
+
+    function pickWord(idx) {
+      chosenWords.push(shuffledWords.splice(idx, 1)[0]);
+      renderEx3();
+    }
+
+    function removeWord(idx) {
+      shuffledWords.push(chosenWords.splice(idx, 1)[0]);
+      renderEx3();
+    }
+
+    function resetEx3() {
+      chosenWords = [];
+      shuffledWords = ["سَنَوَاتٍ", "أَخِيْ", "عَشْرُ", "عُمْرُ"];
+      document.getElementById("fb-ex3").style.display = "none";
+      renderEx3();
+    }
+
+    function checkEx3() {
+      const fb = document.getElementById("fb-ex3");
+      if (chosenWords.join(" ") === targetWords.join(" ")) {
+        fb.className = "feedback-box ok";
+        fb.textContent = "🎉 Mumtaz! Susunan kalimat benar: عُمْرُ أَخِيْ عَشْرُ سَنَوَاتٍ.";
+        speakArabic("عُمْرُ أَخِي عَشْرُ سَنَوَاتٍ");
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = "❌ Belum tepat. Mulailah dari kata عُمْرُ lalu أَخِيْ...";
+      }
+    }
+
+    function checkEx4() {
+      const v1 = document.getElementById("fill1").value;
+      const v2 = document.getElementById("fill2").value;
+      const fb = document.getElementById("fb-ex4");
+
+      if (v1 === "عُمْرِي" && v2 === "أَخِيْكَ؟") {
+        fb.className = "feedback-box ok";
+        fb.textContent = "👏 Tepat sekali! Kamu sudah memahami percakapan tentang umur.";
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = "❌ Masih ada yang belum pas. Periksa kembali pilihanmu ya!";
+      }
+    }
+
+    function renderHiwar() {
+      const box = document.getElementById("hiwarChatBox");
+      const role = document.getElementById("roleSelect").value;
+
+      box.innerHTML = hiwarDialogues.map(line => {
+        const isLeft = line.speaker === "ahmad";
+        const hideText = (role === "ahmad" && line.speaker === "ahmad") || (role === "fatimah" && line.speaker === "fatimah");
+        return `
+          <div class="chat-bubble ${isLeft ? "chat-left" : "chat-right"} ${hideText ? "hidden-role" : ""}">
+            <div class="chat-speaker">
+              <span>${line.name} ${hideText ? "(Peranmu - Sentuh/arahkan kursor untuk mengintip)" : ""}</span>
+              <button class="btn-audio" onclick="speakArabic('${line.arab.replace(/'/g, "")}')">🔊</button>
+            </div>
+            <div class="chat-arab arab">${line.arab}</div>
+            <div class="chat-indo" style="display:${showTranslation ? "block" : "none"};">${line.indo}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateHiwarRole() {
+      renderHiwar();
+    }
+
+    function toggleTranslation() {
+      showTranslation = !showTranslation;
+      document.getElementById("toggleTransBtn").textContent = showTranslation
+        ? "👁️ Sembunyikan Terjemahan"
+        : "👁️ Tampilkan Terjemahan";
+      renderHiwar();
+    }
+
+    function renderQuiz() {
+      document.getElementById("quizContainer").innerHTML = quizQuestions.map((item, qIdx) => `
+        <div class="quiz-card">
+          <div class="quiz-q">${item.q}</div>
+          <div class="quiz-options">
+            ${item.options.map((opt, oIdx) => `
+              <label class="quiz-option-label" id="qopt-${qIdx}-${oIdx}">
+                <input type="radio" name="q${qIdx}" value="${oIdx}" />
+                <span class="${/[\u0600-\u06FF]/.test(opt) ? "arab" : ""}" style="${/[\u0600-\u06FF]/.test(opt) ? "font-size:1.5rem;" : ""}">${opt}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="feedback-box" id="qfb-${qIdx}"></div>
+        </div>
+      `).join("");
+    }
+
+    function submitQuiz() {
+      let correct = 0;
+      let unanswered = 0;
+
+      quizQuestions.forEach((_, qIdx) => {
+        if (!document.querySelector(`input[name="q${qIdx}"]:checked`)) unanswered++;
+      });
+
+      if (unanswered > 0) {
+        showToast(`Masih ada ${unanswered} soal yang belum dijawab!`);
+        return;
+      }
+
+      quizQuestions.forEach((item, qIdx) => {
+        const userAns = parseInt(document.querySelector(`input[name="q${qIdx}"]:checked`).value, 10);
+        const fb = document.getElementById(`qfb-${qIdx}`);
+
+        item.options.forEach((_, oIdx) => {
+          document.getElementById(`qopt-${qIdx}-${oIdx}`).classList.remove("correct-ans", "wrong-ans");
+        });
+
+        if (userAns === item.answer) {
+          correct++;
+          document.getElementById(`qopt-${qIdx}-${userAns}`).classList.add("correct-ans");
+          fb.className = "feedback-box ok";
+          fb.textContent = "✅ Benar! " + item.explanation;
+        } else {
+          document.getElementById(`qopt-${qIdx}-${userAns}`).classList.add("wrong-ans");
+          document.getElementById(`qopt-${qIdx}-${item.answer}`).classList.add("correct-ans");
+          fb.className = "feedback-box err";
+          fb.textContent = "❌ Kurang tepat. " + item.explanation;
+        }
+      });
+
+      const wrong = quizQuestions.length - correct;
+      const score = correct * 10;
+      const isPassed = score >= KKM_SCORE;
+      const statusText = isPassed ? "TUNTAS (LULUS)" : "PERLU BIMBINGAN";
+      const studentName = document.getElementById("studentNameInput").value.trim() || localStorage.getItem("arabic_grade5_name") || "Peserta Didik Kelas 5";
+
+      lastEvaluationResult = {
+        nama: studentName,
+        tanggal: new Date().toLocaleString("id-ID"),
+        nilai: score,
+        benar: correct,
+        salah: wrong,
+        status: statusText
+      };
+
+      document.getElementById("resStudentName").textContent = studentName;
+      document.getElementById("resScore").textContent = score;
+      document.getElementById("resCorrect").textContent = correct;
+      document.getElementById("resWrong").textContent = wrong;
+
+      const badge = document.getElementById("resStatusBadge");
+      badge.textContent = statusText;
+      badge.style.background = isPassed ? "var(--primary-light)" : "var(--danger-light)";
+      badge.style.color = isPassed ? "var(--primary-dark)" : "var(--danger)";
+
+      const motiv = document.getElementById("resMotivation");
+      if (score === 100) {
+        motiv.textContent = "مُمْتَازٌ! (Mumtaz!) Nilai sempurna 100! Kamu menguasai seluruh materi umur dengan sangat baik.";
+      } else if (score >= 75) {
+        motiv.textContent = "أَحْسَنْتَ! (Ahsanta!) Bagus sekali! Kamu sudah tuntas memahami materi umur.";
+      } else {
+        motiv.textContent = "لَا تَحْزَنْ! Jangan menyerah! Baca kembali Mufradat & 4 Tarkib Hiwar lalu ulangi evaluasi ya.";
+      }
+
+      showToast(`Evaluasi selesai! Nilai kamu: ${score}.`);
+      setTimeout(() => goToPage(8), 1400);
+    }
+
+    function retakeQuiz() {
+      renderQuiz();
+      lastEvaluationResult = null;
+      goToPage(7);
+      showToast("Soal evaluasi telah di-reset.");
+    }
+
+    function openGoogleDocs() {
+      if (!GOOGLE_DOCS_URL || GOOGLE_DOCS_URL === "MASUKKAN_LINK_GOOGLE_DOKUMEN") {
+        showToast("⚠️ Guru perlu memasukkan tautan Google Dokumen terlebih dahulu.");
+        return;
+      }
+      window.open(GOOGLE_DOCS_URL, "_blank");
+    }
+
+    function openGoogleSheets() {
+      if (!GOOGLE_SHEETS_URL || GOOGLE_SHEETS_URL === "MASUKKAN_LINK_GOOGLE_SPREADSHEET") {
+        showToast("⚠️ Guru perlu memasukkan tautan Google Spreadsheet terlebih dahulu.");
+        return;
+      }
+      window.open(GOOGLE_SHEETS_URL, "_blank");
+    }
+
+    function sendToGoogleSheets() {
+      if (!lastEvaluationResult) {
+        showToast("⚠️ Kerjakan evaluasi terlebih dahulu sebelum mengirim nilai.");
+        return;
+      }
+      if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL === "MASUKKAN_URL_WEB_APP_GOOGLE_APPS_SCRIPT") {
+        showToast("⚠️ Guru perlu memasukkan URL Web App Google Apps Script terlebih dahulu.");
+        return;
+      }
+      showToast("⏳ Mengirim hasil belajar ke Google Spreadsheet...");
+      fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(lastEvaluationResult)
+      })
+        .then(() => showToast("✅ Hasil belajar berhasil dikirim ke Google Spreadsheet!"))
+        .catch(() => showToast("❌ Gagal mengirim data. Periksa koneksi internet."));
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const savedName = localStorage.getItem("arabic_grade5_name");
+      if (savedName) {
+        document.getElementById("studentNameInput").value = savedName;
+        document.getElementById("resStudentName").textContent = savedName;
+      }
+      renderMufradat();
+      initMatchingGame();
+      renderEx3();
+      renderHiwar();
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>
